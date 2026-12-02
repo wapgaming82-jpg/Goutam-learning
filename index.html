@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goutam Kumar Jha Learning | Maths & Commerce</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    /* Live Class Banner */
+    .live-banner {
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    .live-join-btn {
+      background: var(--danger);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Hero / Profile Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 45px 20px;
+      text-align: center;
+    }
+
+    .profile-wrapper {
+      position: relative;
+      width: 115px;
+      height: 115px;
+      margin: 0 auto 16px;
+    }
+
+    .profile-img {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      background: #dbeafe;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 18px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Admin Controls (Hidden by default) */
+    .admin-only {
+      display: none;
+    }
+
+    body.is-admin .admin-only {
+      display: inline-block;
+    }
+
+    body.is-admin .admin-panel {
+      display: block;
+    }
+
+    .admin-panel {
+      display: none;
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px auto;
+      max-width: 1100px;
+    }
+
+    .admin-panel h3 {
+      color: #b45309;
+      margin-bottom: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .admin-box {
+      background: #fff;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+    }
+
+    .admin-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Floating Admin Toggle Button */
+    .admin-float-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    /* Contact Box */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 600px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Goutam Kumar Jha <span>Learning</span></a>
+      <div class="nav-links">
+        <a href="#videos">Videos</a>
+        <a href="#notes">Notes</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Class Notification Bar -->
+  <div class="live-banner" id="liveBanner">
+    <span class="live-dot" id="liveStatusBadge">● LIVE / NEXT CLASS</span>
+    <span id="liveTitleText"><strong>Maths & Commerce Live Doubt Session</strong> — Today at 7:00 PM</span>
+    <a href="https://meet.google.com" target="_blank" id="liveJoinLink" class="live-join-btn">Join Live Class</a>
+  </div>
+
+  <!-- Hero & Editable Profile -->
+  <div class="hero">
+    <div class="profile-wrapper">
+      <img
+        id="profilePic"
+        class="profile-img"
+        src="https://ui-avatars.com/api/?name=Goutam+Kumar+Jha&background=ffffff&color=1d4ed8&size=200"
+        alt="Goutam Kumar Jha"
+      />
+    </div>
+    <h1 id="siteName">Goutam Kumar Jha Learning</h1>
+    <p id="siteBio">
+      Home Tutor & Educator in Jamshedpur | Teaching Maths & Commerce (Class 6 to 12 — ICSE, CBSE & State Boards) with concept-first clarity.
+    </p>
+    <a href="#contact" class="btn" style="background:#fff; color:#1e3a8a;">Book Tuition / Ask Doubt</a>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL (Shows only after password unlock) -->
+  <div class="admin-panel" id="adminPanel">
+    <h3>⚙️ Admin Dashboard (Live Edit Mode Active)</h3>
+    <p style="font-size:0.85rem; margin-bottom:14px; color:#78350f;">
+      यहाँ से आप अपनी फोटो, नाम, बायो, लाइव क्लास लिंक, वीडियो और नोट्स तुरंत बदल सकते हैं।
+    </p>
+
+    <div class="admin-grid">
+      <!-- 1. Profile & Photo Editor -->
+      <div class="admin-box">
+        <h4>1. Profile Picture & Bio बदलें</h4>
+        <label style="font-size:0.8rem;">फोन से नई फोटो चुनें:</label>
+        <input type="file" accept="image/*" onchange="uploadProfilePic(event)" />
+        <input type="text" id="editNameInput" placeholder="Website Title" />
+        <textarea id="editBioInput" rows="2" placeholder="अपना Bio लिखें"></textarea>
+        <button class="btn btn-primary" onclick="saveProfileInfo()">Save Profile</button>
+      </div>
+
+      <!-- 2. Live Class Manager -->
+      <div class="admin-box">
+        <h4>2. Live Class लिंक सेट करें</h4>
+        <input type="text" id="editLiveTitle" placeholder="जैसे: Class 10 Maths Live (7 PM)" />
+        <input type="url" id="editLiveUrl" placeholder="Google Meet / Zoom / YouTube Live लिंक" />
+        <select id="editLiveActive">
+          <option value="show">Live Banner दिखाएं (Show)</option>
+          <option value="hide">Live Banner छुपाएं (Hide)</option>
+        </select>
+        <button class="btn btn-danger" style="padding:9px 14px; font-size:0.85rem;" onclick="saveLiveClass()">Update Live Class</button>
+      </div>
+
+      <!-- 3. Add New Video -->
+      <div class="admin-box">
+        <h4>3. नया Video जोड़ें</h4>
+        <input type="text" id="vidTitle" placeholder="Video का नाम (जैसे: Trigonometry Basics)" />
+        <input type="text" id="vidDesc" placeholder="छोटा विवरण (Class / Chapter)" />
+        <input type="url" id="vidUrl" placeholder="YouTube Video लिंक पेस्ट करें" />
+        <button class="btn btn-success" onclick="addVideo()">+ Add Video</button>
+      </div>
+
+      <!-- 4. Add New Notes -->
+      <div class="admin-box">
+        <h4>4. नया PDF Notes जोड़ें</h4>
+        <input type="text" id="noteTitle" placeholder="Notes का नाम (जैसे: Accounts Ch-1 PDF)" />
+        <input type="text" id="noteDesc" placeholder="छोटा विवरण (Class 11 / 12)" />
+        <input type="url" id="noteUrl" placeholder="Google Drive PDF लिंक पेस्ट करें" />
+        <button class="btn btn-success" onclick="addNote()">+ Add Notes</button>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="exportUpdatedHTML()">📥 Download Updated Website File (सबके लिए लाइव करने हेतु)</button>
+      <button class="btn" style="background:#e2e8f0;" onclick="logoutAdmin()">Lock Admin Mode</button>
+    </div>
+  </div>
+
+  <!-- Videos Section -->
+  <section id="videos">
+    <div class="section-header">
+      <h2>🎥 Video Lectures</h2>
+    </div>
+    <div class="grid" id="videoGrid"></div>
+  </section>
+
+  <!-- Notes Section -->
+  <section id="notes">
+    <div class="section-header">
+      <h2>📚 Free Study Notes (PDF)</h2>
+    </div>
+    <div class="grid" id="notesGrid"></div>
+  </section>
+
+  <!-- Contact / WhatsApp Section -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2 style="margin-bottom:6px;">📲 Tuition & Class Inquiry</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+        Details भरें और सीधे WhatsApp पर संदेश भेजें:
+      </p>
+      <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="stName" placeholder="Student / Parent Name" required />
+        <input type="text" id="stClass" placeholder="Class & Board (e.g., Class 10 ICSE)" required />
+        <input type="text" id="stSub" placeholder="Subject (Maths / Accounts / Economics)" required />
+        <input type="text" id="stArea" placeholder="Area in Jamshedpur" required />
+        <button type="submit" class="btn btn-success" style="width:100%;">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Floating Admin Button -->
+  <button class="admin-float-btn" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 Admin</button>
+
+  <script>
+    // Default Data (पहली बार खोलने पर दिखेगा)
+    const defaultData = {
+      name: "Goutam Kumar Jha Learning",
+      bio: "Home Tutor & Educator in Jamshedpur | Teaching Maths & Commerce (Class 6 to 12 — ICSE, CBSE & State Boards) with concept-first clarity.",
+      profilePic: "https://ui-avatars.com/api/?name=Goutam+Kumar+Jha&background=ffffff&color=1d4ed8&size=200",
+      liveTitle: "Maths & Commerce Live Class — Click to Join",
+      liveUrl: "https://meet.google.com",
+      liveShow: "show",
+      whatsapp: "919999999999", // यहाँ अपना 91 के साथ नंबर बदलें
+      videos: [
+        {
+          title: "Class 10 & 12 Maths Concept Series",
+          desc: "Step-by-step board exam problem solving and tricks.",
+          url: "https://www.youtube.com"
+        },
+        {
+          title: "Accountancy & Commerce Basics",
+          desc: "Easy explanation of journal entries, balance sheet & economics.",
+          url: "https://www.youtube.com"
+        }
+      ],
+      notes: [
+        {
+          title: "Mathematics Formula Handbook (PDF)",
+          desc: "Complete chapter-wise formulas for quick exam revision.",
+          url: "https://drive.google.com"
+        },
+        {
+          title: "Commerce & Accounts Golden Rules",
+          desc: "Important definitions, formats, and practice questions.",
+          url: "https://drive.google.com"
+        }
+      ]
+    };
+
+    // Load saved data or default
+    let siteData = JSON.parse(localStorage.getItem("gkj_learning_data")) || defaultData;
+
+    function saveData() {
+      localStorage.setItem("gkj_learning_data", JSON.stringify(siteData));
+      renderSite();
+    }
+
+    function renderSite() {
+      document.getElementById("siteName").innerText = siteData.name;
+      document.getElementById("siteBio").innerText = siteData.bio;
+      document.getElementById("profilePic").src = siteData.profilePic;
+
+      // Live Class Banner
+      const banner = document.getElementById("liveBanner");
+      if (siteData.liveShow === "show") {
+        banner.style.display = "flex";
+        document.getElementById("liveTitleText").innerHTML = `<strong>${siteData.liveTitle}</strong>`;
+        document.getElementById("liveJoinLink").href = siteData.liveUrl;
+      } else {
+        banner.style.display = "none";
+      }
+
+      // Render Videos
+      const videoGrid = document.getElementById("videoGrid");
+      videoGrid.innerHTML = siteData.videos
+        .map(
+          (v, idx) => `
+        <div class="card">
+          <span class="tag">VIDEO</span>
+          <h3>${v.title}</h3>
+          <p>${v.desc}</p>
+          <a href="${v.url}" target="_blank" class="btn btn-primary">Watch Video ↗</a>
+          <button class="btn btn-danger admin-only" style="margin-left:8px;" onclick="deleteVideo(${idx})">Delete</button>
+        </div>`
+        )
+        .join("");
+
+      // Render Notes
+      const notesGrid = document.getElementById("notesGrid");
+      notesGrid.innerHTML = siteData.notes
+        .map(
+          (n, idx) => `
+        <div class="card">
+          <span class="tag">PDF NOTES</span>
+          <h3>${n.title}</h3>
+          <p>${n.desc}</p>
+          <a href="${n.url}" target="_blank" class="btn btn-success">Download PDF ↗</a>
+          <button class="btn btn-danger admin-only" style="margin-left:8px;" onclick="deleteNote(${idx})">Delete</button>
+        </div>`
+        )
+        .join("");
+
+      // Fill Admin Inputs
+      document.getElementById("editNameInput").value = siteData.name;
+      document.getElementById("editBioInput").value = siteData.bio;
+      document.getElementById("editLiveTitle").value = siteData.liveTitle;
+      document.getElementById("editLiveUrl").value = siteData.liveUrl;
+      document.getElementById("editLiveActive").value = siteData.liveShow;
+    }
+
+    // Admin Authentication (Default Password: gkj123)
+    function toggleAdminMode() {
+      if (document.body.classList.contains("is-admin")) {
+        logoutAdmin();
+        return;
+      }
+      const pass = prompt("Admin Password डालें (Default: gkj123):");
+      if (pass === "gkj123") {
+        document.body.classList.add("is-admin");
+        document.getElementById("adminToggleBtn").innerText = "🔓 Admin Active";
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      } else if (pass !== null) {
+        alert("गलत पासवर्ड!");
+      }
+    }
+
+    function logoutAdmin() {
+      document.body.classList.remove("is-admin");
+      document.getElementById("adminToggleBtn").innerText = "🔒 Admin";
+    }
+
+    // Upload Profile Pic from Phone Gallery
+    function uploadProfilePic(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        siteData.profilePic = e.target.result;
+        saveData();
+        alert("Profile Photo अपडेट हो गई!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileInfo() {
+      siteData.name = document.getElementById("editNameInput").value;
+      siteData.bio = document.getElementById("editBioInput").value;
+      saveData();
+      alert("Profile अपडेट हो गया!");
+    }
+
+    function saveLiveClass() {
+      siteData.liveTitle = document.getElementById("editLiveTitle").value;
+      siteData.liveUrl = document.getElementById("editLiveUrl").value;
+      siteData.liveShow = document.getElementById("editLiveActive").value;
+      saveData();
+      alert("Live Class अपडेट हो गई!");
+    }
+
+    function addVideo() {
+      const title = document.getElementById("vidTitle").value;
+      const desc = document.getElementById("vidDesc").value;
+      const url = document.getElementById("vidUrl").value;
+      if (!title || !url) return alert("Video का नाम और लिंक ज़रूर डालें!");
+      siteData.videos.unshift({ title, desc, url });
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidDesc").value = "";
+      document.getElementById("vidUrl").value = "";
+      saveData();
+    }
+
+    function deleteVideo(index) {
+      if (confirm("क्या यह वीडियो हटाना है?")) {
+        siteData.videos.splice(index, 1);
+        saveData();
+      }
+    }
+
+    function addNote() {
+      const title = document.getElementById("noteTitle").value;
+      const desc = document.getElementById("noteDesc").value;
+      const url = document.getElementById("noteUrl").value;
+      if (!title || !url) return alert("Notes का नाम और लिंक ज़रूर डालें!");
+      siteData.notes.unshift({ title, desc, url });
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteDesc").value = "";
+      document.getElementById("noteUrl").value = "";
+      saveData();
+    }
+
+    function deleteNote(index) {
+      if (confirm("क्या यह नोट्स हटाना है?")) {
+        siteData.notes.splice(index, 1);
+        saveData();
+      }
+    }
+
+    // Export Updated HTML so changes can be uploaded globally
+    function exportUpdatedHTML() {
+      logoutAdmin();
+      const updatedScriptData = `let siteData = ${JSON.stringify(siteData)};`;
+      let fullHTML = document.documentElement.outerHTML;
+      fullHTML = fullHTML.replace(
+        /let siteData = JSON\.parse\(localStorage\.getItem\("gkj_learning_data"\)\) \|\| defaultData;/,
+        updatedScriptData
+      );
+      const blob = new Blob(["<!DOCTYPE html>\n" + fullHTML], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    // WhatsApp Form
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("stName").value;
+      const cls = document.getElementById("stClass").value;
+      const sub = document.getElementById("stSub").value;
+      const area = document.getElementById("stArea").value;
+      const msg = `Hello Goutam Sir, I want to enquire about classes:%0A*Name:* ${name}%0A*Class:* ${cls}%0A*Subject:* ${sub}%0A*Area:* ${area}`;
+      window.open(`https://wa.me/${siteData.whatsapp}?text=${msg}`, "_blank");
+    }
+
+    // Initialize
+    renderSite();
+  </script>
+</body>
+</html>
